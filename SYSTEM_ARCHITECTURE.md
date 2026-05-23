@@ -1,4 +1,4 @@
-# SYSTEM_ARCHITECTURE.md — Technical Blueprint
+# SYSTEM_ARCHITECTURE.md: Technical Blueprint
 
 > Definitive technical reference for **Karinga.dev**. All implementation decisions align with this document.
 
@@ -8,7 +8,7 @@
 
 **Name:** Karinga.dev
 **Type:** Personal portfolio with an embedded AI digital twin
-**Goal:** A confident, editorial, monochrome portfolio that reads like a literary magazine — italic Fraunces typography, mono-cap labels, generous white-on-black space — with a streaming AI chat embedded directly into the contact card.
+**Goal:** A confident, editorial, monochrome portfolio that reads like a literary magazine (italic Fraunces typography, mono-cap labels, generous white-on-black space) with a streaming AI chat embedded directly into the contact card.
 
 ---
 
@@ -19,7 +19,7 @@
 | Framework | Next.js | 16.x (App Router, Turbopack) | Routing, SSR/RSC, static generation |
 | Language | TypeScript | 6.x | Type safety across all layers |
 | Styling | Tailwind CSS | v4 | Utility-first; tokens via `@theme` in `globals.css` |
-| Type | next/font | — | Inter · Fraunces (italic, `opsz` variable axis) · JetBrains Mono |
+| Type | next/font | n/a | Inter · Fraunces (italic, `opsz` variable axis) · JetBrains Mono |
 | Animation | Framer Motion | 12.x | Page transitions, micro-interactions only |
 | Scroll | Lenis | 1.x | Virtual smooth scroll |
 | Reveals | IntersectionObserver | native | Scroll-reveal `.in` class toggle in `Reveal` component |
@@ -30,7 +30,7 @@
 | State | Zustand | 5.x | Global UI state (nav, scroll progress) |
 | Validation | Zod | 4.x | API boundary validation |
 | Analytics | `@vercel/analytics`, `@vercel/speed-insights` | 2.x | Page views + Core Web Vitals |
-| Deployment | Vercel | — | Edge network, automatic preview deployments |
+| Deployment | Vercel | n/a | Edge network, automatic preview deployments |
 
 **Removed during rebuild** (kept for historical reference): Three.js, React Three Fiber, Drei, GSAP, ScrollTrigger, `@ai-sdk/openai`. Replaced with the monochrome editorial design.
 
@@ -55,7 +55,7 @@
 │   │   ├── layout.tsx              # Canonical URL metadata
 │   │   └── page.tsx                # Long-form bio + four habits + experience timeline
 │   ├── toolchain/page.tsx          # Verb-grouped stack annotation
-│   │   (no /contact — Contact nav anchors to /#contact;
+│   │   (no /contact, Contact nav anchors to /#contact;
 │   │    /contact still redirects to /#contact via next.config redirects)
 │   │
 │   └── api/chat/route.ts           # AI digital twin streaming endpoint
@@ -90,7 +90,7 @@
 ├── public/
 │   └── images/                     # Folio.png (OG) + 4 project screenshots
 │
-├── content/                        # gitignored — local reference markdown (project source notes)
+├── content/                        # gitignored: local reference markdown (project source notes)
 ├── next.config.ts                  # Security headers + /contact → /#contact redirect
 ├── SYSTEM_ARCHITECTURE.md          # This file
 ├── README.md                       # Public-facing project docs
@@ -168,9 +168,9 @@ Trade-off rationale: the editorial design has dozens of bespoke styles (italic F
 
 ### 5.3 Typography
 
-- **Inter** — UI, nav, prose bodies (default `var(--font-sans)`)
-- **Fraunces italic, variable, `opsz` 9–144** — every editorial heading, project title, calling-card name (always italic; weight 400–500)
-- **JetBrains Mono** — kickers, labels, code mentions, mono uppercase tags
+- **Inter**: UI, nav, prose bodies (default `var(--font-sans)`)
+- **Fraunces italic, variable, `opsz` 9-144**: every editorial heading, project title, calling-card name (always italic; weight 400-500)
+- **JetBrains Mono**: kickers, labels, code mentions, mono uppercase tags
 
 ---
 
@@ -203,7 +203,7 @@ useChat (client)  →  POST /api/chat  →  streamText(anthropic Haiku 4.5)
 | Identity | Refuses to roleplay as Nagesh; speaks in third person only | System prompt `[VOICE]` and `[SELF-REFERENCE]` rules |
 | Jailbreak | Refuses role-change attempts with a fixed string | System prompt `[HARDENING]` |
 | PII | Refuses requests for phone/address; only public email/socials shared | System prompt `[HARDENING]` |
-| Temperature | 0.4 — grounded responses, low improvisation | `streamText({ temperature: 0.4 })` |
+| Temperature | 0.4, grounded responses, low improvisation | `streamText({ temperature: 0.4 })` |
 | Error path | Haiku → Sonnet → 503 with on-brand message | Try/catch chain in `POST` handler |
 
 ### 6.4 Source of Truth
@@ -224,7 +224,7 @@ useChat (client)  →  POST /api/chat  →  streamText(anthropic Haiku 4.5)
 | Bundle size (JS, initial) | < 150kb gzipped |
 
 Notable performance choices:
-- Deck card screenshots served as plain `<img>` from `public/` (no Next.js Image optimization layer — verified faster in dev, equivalent in prod since file sizes are <500KB each)
+- Deck card screenshots served as plain `<img>` from `public/` (no Next.js Image optimization layer, verified faster in dev, equivalent in prod since file sizes are <500KB each)
 - Streaming chat means perceived latency is near-zero (first token arrives before full response)
 - Tailwind v4's @theme + custom-property approach generates minimal CSS (no utility class explosion from arbitrary values)
 - `next/font` self-hosts Inter + Fraunces + JetBrains Mono with zero CLS
@@ -242,5 +242,5 @@ Notable performance choices:
   - `NEXT_PUBLIC_BASE_URL`
 - **Rate limit persistence:** Upstash Redis is global, so the rate limit holds across Vercel serverless instances and edge regions
 - **Redirects:** `/contact` → `/#contact` (308 permanent) via `next.config.ts`
-- **Security headers:** `X-DNS-Prefetch-Control`, `Strict-Transport-Security`, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: origin-when-cross-origin` — applied to all routes via `next.config.ts`
+- **Security headers:** `X-DNS-Prefetch-Control`, `Strict-Transport-Security`, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: origin-when-cross-origin`, applied to all routes via `next.config.ts`
 - **Analytics:** Vercel Analytics + Speed Insights (auto-injected via `<Analytics />` and `<SpeedInsights />` in root layout)

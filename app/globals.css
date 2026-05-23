@@ -1880,6 +1880,20 @@
     margin-right: auto;
   }
 
+  /* Cards stack vertically here, so the avatar card no longer stretches against
+     a tall sibling and its height collapses to content. Let the card grow with
+     content and put an explicit height range on the conversation surface itself,
+     so it never caves to a single scrolling line on mobile. */
+  .contact-cards.twin-open > .avatar-card {
+    height: auto;
+    max-height: none;
+  }
+
+  .avatar-chat {
+    min-height: 320px;
+    max-height: 56vh;
+  }
+
   .deck { height: 540px; }
   .deck-card.c1 { transform: rotate(-10deg) translate(-220px, 32px); }
   .deck-card.c2 { transform: rotate(-5deg) translate(-110px, 14px); }
