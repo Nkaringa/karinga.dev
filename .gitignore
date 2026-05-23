@@ -31,13 +31,13 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# --- Agent workflow (internal only) ---
+# --- Local agent config (Claude Code / Gemini CLI) ---
 .claude/
 .gemini/
-REVIEW_FEEDBACK.md
-GEMINI_LOG.md
-MY_BRAIN.md
-iteration15.md
+
+# --- Internal project notes (local-only, not committed) ---
+content/
+/mockup
 
 # --- OS / Editor ---
 .DS_Store

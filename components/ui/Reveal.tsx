@@ -1,40 +1,58 @@
 "use client";
 
-import React, { ReactNode } from "react";
-import { motion, HTMLMotionProps } from "framer-motion";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import React, { ReactNode, useEffect, useRef, useState, ElementType } from "react";
 
-interface RevealProps extends HTMLMotionProps<"div"> {
+interface RevealProps {
   children: ReactNode;
-  width?: "fit-content" | "100%";
-  delay?: number;
-  duration?: number;
+  as?: ElementType;
+  className?: string;
+  stagger?: boolean;
+  threshold?: number;
+  rootMargin?: string;
 }
 
 export const Reveal = ({
   children,
-  width = "fit-content",
-  delay = 0.25,
-  duration = 0.5,
-  ...props
+  as: Component = "div",
+  className = "",
+  stagger = false,
+  threshold = 0.12,
+  rootMargin = "0px 0px -60px 0px",
 }: RevealProps) => {
-  const prefersReducedMotion = useReducedMotion();
+  const ref = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || inView) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            io.unobserve(entry.target);
+            break;
+          }
+        }
+      },
+      { threshold, rootMargin },
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, [inView, threshold, rootMargin]);
+
+  const revealClass = stagger ? "reveal-stagger reveal" : "reveal";
+  const fullClass = [revealClass, inView ? "in" : "", className]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div style={{ position: "relative", width, overflow: "hidden" }}>
-      <motion.div
-        variants={{
-          hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 30 },
-          visible: { opacity: 1, y: 0 },
-        }}
-        initial="hidden"
-        whileInView="visible"
-        transition={{ duration, delay, ease: "easeOut" }}
-        viewport={{ once: true, margin: "-50px" }}
-        {...props}
-      >
-        {children}
-      </motion.div>
-    </div>
+    <Component ref={ref} className={fullClass}>
+      {children}
+    </Component>
   );
 };
+
+export default Reveal;

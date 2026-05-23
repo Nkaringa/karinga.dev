@@ -1,57 +1,77 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/layout/Nav";
-import { Footer } from "@/components/layout/Footer";
-import { Scene } from "@/components/canvas/Scene";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { PageTransition } from "@/components/layout/PageTransition";
-import AIChatWidget from "@/components/ui/chat/AIChatWidget";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const geistSans = Geist({
-  variable: "--font-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-mono",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  display: "swap",
+  style: ["italic"],
+  axes: ["opsz"],
 });
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://karinga.dev";
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500"],
+});
+
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://folio.karinga.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Karinga.dev | Creative Technologist",
-    template: "%s | Karinga.dev",
+    default: "Nagesh Karinga | Portfolio",
+    template: "%s | Nagesh Karinga",
   },
-  description: "A high-performance digital garden where code meets consciousness, motion defines identity, and AI brings interfaces to life.",
-  keywords: ["Next.js 15", "React 19", "Three.js", "AI Portfolio", "GSAP", "Creative Technologist", "Vercel AI SDK"],
+  description:
+    "Software & AI Engineer based in the US. I build full-stack apps, AI tools, and dev infra. Bias toward production details: CI/CD pipelines, clean architecture, and deployment-ready code.",
+  keywords: [
+    "Software Engineer",
+    "AI Engineer",
+    "Full-Stack",
+    "Next.js",
+    "TypeScript",
+    "Multi-Agent",
+    "MCP",
+    "Karinga",
+  ],
   authors: [{ name: "Nagesh Goud Karinga" }],
   creator: "Nagesh Goud Karinga",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: baseUrl,
-    siteName: "Karinga.dev",
-    title: "Karinga.dev | Crafting Digital Intelligences",
-    description: "Personal portfolio with real-time AI integration and scroll-driven 3D experiences.",
+    siteName: "Nagesh Karinga",
+    title: "Nagesh Karinga | Portfolio",
+    description: "Software, AI & Digital Twin.",
     images: [
       {
-        url: "/images/OG-Image.png",
+        url: "/images/Folio.png",
         width: 1200,
         height: 630,
-        alt: "Karinga.dev Preview",
+        alt: "Nagesh Karinga Portfolio Preview",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Karinga.dev | Crafting Digital Intelligences",
-    description: "Personal portfolio with real-time AI integration and scroll-driven 3D experiences.",
-    images: ["/images/OG-Image.png"],
+    title: "Nagesh Karinga | Portfolio",
+    description: "Software, AI & Digital Twin.",
+    images: ["/images/Folio.png"],
   },
   alternates: {
     canonical: baseUrl,
@@ -68,21 +88,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="antialiased bg-[var(--color-bg)] text-[var(--color-text)] flex flex-col min-h-screen relative overflow-x-hidden">
-        {/* Global 3D Background */}
-        <Scene />
-
+    <html
+      lang="en"
+      className={`${inter.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="bg-black text-white flex flex-col min-h-screen relative overflow-x-hidden">
         <SmoothScroll>
           <Nav />
           <PageTransition>
-            <main className="flex-grow relative z-10 pt-16">{children}</main>
-            <Footer />
+            <main className="flex-grow relative z-10">{children}</main>
           </PageTransition>
         </SmoothScroll>
 
-        {/* Global AI Assistant */}
-        <AIChatWidget />
         <Analytics />
         <SpeedInsights />
       </body>
