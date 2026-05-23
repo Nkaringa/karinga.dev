@@ -1,40 +1,56 @@
-"use client";
-
 import React from "react";
-import { ProjectCard } from "@/components/sections/Work";
-import { PROJECTS, WORK_ANIMATION } from "@/lib/projects";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PROJECTS } from "@/lib/projects";
 import { Reveal } from "@/components/ui/Reveal";
-import { Tag } from "@/components/ui/Tag";
-import { BackToHome } from "@/components/ui/BackToHome";
+
+export const metadata: Metadata = {
+  title: "Work",
+  description:
+    "Selected work. Five projects spanning AI orchestration, learning infrastructure, and full-stack platforms.",
+};
 
 export default function WorkPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
-      <div className="flex flex-col space-y-4 mb-16 md:mb-24">
-        <Reveal>
-          <Tag variant="accent">Case Studies</Tag>
+    <div className="section work-page">
+      <div className="section-inner about-merged">
+        <Reveal as="h1" className="about-h">
+          Selected work.
         </Reveal>
-        <Reveal delay={WORK_ANIMATION.INITIAL_DELAY}>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-[var(--color-text)]">
-            Selected <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-2)]">
-              Digital Artifacts.
-            </span>
-          </h1>
+
+        <Reveal as="blockquote" className="about-quote">
+          <p>
+            Five projects across <em>orchestration</em>, learning, and full-stack
+            platforms. Each one started small and grew until it earned the right
+            to exist.
+          </p>
+        </Reveal>
+
+        <Reveal className="about-divider">
+          <span className="about-divider-label">
+            2024 - 2026 · five projects · click any row to dive in
+          </span>
+        </Reveal>
+
+        <Reveal className="experience-list" stagger>
+          {PROJECTS.map((project) => (
+            <Link
+              key={project.id}
+              href={`/work/${project.id}`}
+              className="exp-entry"
+              aria-label={`${project.title}: ${project.description}`}
+            >
+              <div className="exp-year">
+                {project.cardNumber} · {project.year}
+              </div>
+              <div className="exp-meta">
+                <div className="exp-role">{project.title}</div>
+              </div>
+              <div className="exp-summary">{project.description}</div>
+            </Link>
+          ))}
         </Reveal>
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-        {PROJECTS.map((project, index) => (
-          <ProjectCard
-            key={project.id}
-            {...project}
-            delay={WORK_ANIMATION.STAGGER_INDEX * (index + 1)}
-          />
-        ))}
-      </div>
-
-      <BackToHome />
     </div>
   );
 }

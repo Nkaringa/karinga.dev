@@ -2,10 +2,10 @@ import { MetadataRoute } from 'next';
 import { PROJECTS } from '@/lib/projects';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://karinga.dev';
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://folio.karinga.dev';
   
   // Static Routes
-  const routes = ['', '/work', '/about', '/contact'].map((route) => ({
+  const routes = ['', '/work', '/about', '/toolchain'].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,

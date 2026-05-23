@@ -43,24 +43,24 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // Image Optimization
-  images: {
-    formats: ["image/avif", "image/webp"],
-    remotePatterns: [
+  // /contact is no longer a dedicated page — anchor to landing contact section
+  async redirects() {
+    return [
       {
-        protocol: "https",
-        hostname: "images.unsplash.com",
+        source: "/contact",
+        destination: "/#contact",
+        permanent: true,
       },
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-      },
-    ],
+    ];
   },
 
-  // Experimental Features (Next.js 15)
+  // Image Optimization — formats kept in case next/image is reintroduced
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+
   experimental: {
-    optimizePackageImports: ["gsap", "framer-motion", "lucide-react"],
+    optimizePackageImports: ["framer-motion"],
   },
 };
 
